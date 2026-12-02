@@ -2,6 +2,8 @@
 
 **Point a phone at the court, hit, drop the video in. Out comes the reel.**
 
+<p align="center"><img src="docs/demo.gif" width="560" alt="Left: the raw phone angle, the player small in a frame of sky and dirt. Right: rallycut's follow-cam, leveled and graded, tracking the same forehand."></p>
+
 rallycut turns a raw tennis session into highlights with no editing. It finds the rallies, follows you with a virtual camera, levels the frame, grades night footage, and replays your best swing in slow motion.
 
 ```bash

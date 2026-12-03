@@ -224,9 +224,20 @@ def concat(parts, out, work):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("video"); ap.add_argument("-o", "--out", default=None); ap.add_argument("--top", type=int, default=8)
+    ap.add_argument("video", nargs="?", help="tennis video; omit to use your newest video in Downloads, Desktop or Movies")
+    ap.add_argument("-o", "--out", default=None); ap.add_argument("--top", type=int, default=8)
     a = ap.parse_args()
-    video = Path(a.video).expanduser().resolve()
+    if a.video:
+        video = Path(a.video).expanduser().resolve()
+        if not video.exists():
+            sys.exit(f"No video at {video}. Pass the path to a .mov or .mp4, or run with no argument to use your newest video.")
+    else:
+        found = [f for d in ("~/Downloads", "~/Desktop", "~/Movies") for f in Path(d).expanduser().glob("*")
+                 if f.suffix.lower() in {".mov", ".mp4", ".m4v"} and "highlights" not in f.name]
+        if not found:
+            sys.exit("No videos found in Downloads, Desktop or Movies. Pass a path: python rallycut.py /path/to/video.mov")
+        video = max(found, key=lambda f: f.stat().st_mtime).resolve()
+        print(f"Using your newest video: {video}")
     out = Path(a.out or video.with_name(video.stem + " highlights")).expanduser(); out.mkdir(parents=True, exist_ok=True)
     work = out / ".work"; work.mkdir(exist_ok=True)
     W, H, fps, dur = probe(video)
